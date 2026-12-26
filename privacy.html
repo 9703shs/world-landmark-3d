@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Landmark 3D — Privacy Policy / 개인정보처리방침</title>
+<meta name="description" content="Landmark 3D (랜드마크 조립) — English · 한국어 · 개발자 dd오빠" />
+<meta name="theme-color" content="#FFF6E6" />
+<style>
+  :root {
+    --ink: #3E2E1C;
+    --ink-soft: #6B5539;
+    --coral: #D9442F;
+    --coral-dark: #B53A29;
+    --line: rgba(112, 82, 44, 0.22);
+    --card: rgba(255, 252, 244, 0.86);
+    --font-body: Pretendard, "Noto Sans CJK KR", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --font-title: Georgia, "Times New Roman", "Noto Serif KR", "Noto Serif CJK KR", Batang, serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 15.5px;
+    line-height: 1.7;
+    background:
+      radial-gradient(ellipse 70% 34% at 50% 0%, rgba(255, 224, 170, 0.65) 0%, rgba(255, 236, 206, 0) 70%),
+      linear-gradient(180deg, #FFF6E6 0%, #FBEFD8 46%, #F6E6C8 100%);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .page { max-width: 760px; margin: 0 auto; padding: calc(18px + env(safe-area-inset-top)) 16px calc(26px + env(safe-area-inset-bottom)); }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .back { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 12px; border-radius: 999px;
+    background: rgba(255, 252, 246, 0.8); border: 1.5px solid rgba(255, 255, 255, 0.95);
+    color: #7A4A22; font-weight: 800; font-size: 13px; text-decoration: none;
+    box-shadow: 0 2px 8px rgba(92, 62, 22, 0.12); }
+  .back:active { opacity: 0.75; }
+  .lang-tabs { display: inline-flex; gap: 4px; padding: 3px; border-radius: 999px;
+    background: rgba(255, 252, 246, 0.8); border: 1.5px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 8px rgba(92, 62, 22, 0.12); }
+  .lang-tab { min-height: 36px; padding: 4px 14px; border: 0; border-radius: 999px; background: transparent;
+    color: #6B5438; font: 700 13.5px var(--font-body); cursor: pointer; }
+  .lang-tab[aria-pressed="true"] { background: linear-gradient(180deg, #EE6A52 0%, #D9442F 100%); color: #FFFDF6;
+    box-shadow: 0 2px 0 #9E3324; }
+  header.doc-head { text-align: center; margin: 6px 0 14px; }
+  .badge { display: inline-block; padding: 3px 12px; border-radius: 999px; background: rgba(255, 250, 236, 0.9);
+    border: 1px solid var(--line); font-size: 12px; font-weight: 800; color: #7A4A22; }
+  h1 { font-family: var(--font-title); font-weight: 700; font-size: 27px; line-height: 1.3; margin: 10px 0 4px; color: #7A2418; letter-spacing: -0.2px; }
+  .sub { margin: 0; font-size: 13px; color: var(--ink-soft); font-weight: 700; }
+  .card { background: var(--card); border: 1.5px solid rgba(255, 255, 255, 0.95); border-radius: 22px;
+    box-shadow: 0 14px 34px rgba(86, 54, 20, 0.14), inset 0 1px 0 #fff; padding: 18px 18px 10px; }
+  .meta { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; font-size: 13px; color: var(--ink-soft);
+    padding-bottom: 12px; margin-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .meta b { color: var(--ink); }
+  h2 { font-family: var(--font-title); font-size: 17.5px; font-weight: 700; line-height: 1.4; margin: 20px 0 6px; color: #5A3116; }
+  h2 .num { display: inline-block; min-width: 24px; color: var(--coral-dark); }
+  p { margin: 0 0 10px; }
+  ul { margin: 0 0 10px; padding-left: 20px; }
+  li { margin: 0 0 5px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px;
+    background: rgba(90, 60, 20, 0.08); border-radius: 6px; padding: 1px 6px; }
+  a.inline { color: #9A3A22; font-weight: 800; text-decoration: underline dotted; text-underline-offset: 2px; }
+  .note { background: rgba(255, 244, 222, 0.9); border: 1px solid rgba(196, 155, 75, 0.4); border-radius: 14px;
+    padding: 10px 12px; font-size: 13.5px; color: #6B4A22; margin: 8px 0 14px; }
+  .foot { margin-top: 16px; text-align: center; font-size: 12px; color: var(--ink-soft); font-weight: 700; }
+  .foot .seal { display: inline-block; padding: 1px 6px; border-radius: 5px; background: #D64933; color: #fff;
+    font-weight: 900; font-size: 11px; letter-spacing: 0.5px; margin-right: 4px; }
+  section[hidden] { display: none !important; }
+  @media (max-width: 420px) {
+    body { font-size: 15px; }
+    .card { padding: 14px 14px 6px; border-radius: 18px; }
+    h1 { font-size: 23px; }
+    h2 { font-size: 16.5px; }
+  }
+</style>
+<style>
+  .foot-links .sep { margin: 0 6px; opacity: 0.6; }
+  .foot .seal { display: inline-block; padding: 1px 6px; border-radius: 5px; background: #D64933; color: #fff; font-weight: 900; font-size: 11px; letter-spacing: 0.5px; margin-right: 4px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" id="backLink" href="https://9703shs.github.io/world-landmark-3d/">← <span id="backText">Back to the game</span></a>
+    <div class="lang-tabs" role="group" aria-label="Language / 언어 선택">
+      <button type="button" class="lang-tab" id="tabEn" aria-pressed="true">English</button>
+      <button type="button" class="lang-tab" id="tabKo" aria-pressed="false">한국어</button>
+    </div>
+  </div>
+
+  <h2 id="docName" hidden data-en="Landmark 3D — Privacy Policy / 개인정보처리방침" data-ko="랜드마크 조립 — 개인정보처리방침 / Privacy Policy"></h2>
+  <section id="docEn" lang="en">
+    <header class="doc-head">
+      <span class="badge">🏛️ Landmark 3D · Privacy Policy</span>
+      <h1>Privacy Policy</h1>
+      <p class="sub">Landmark 3D (랜드마크 조립) — a free 3D landmark assembly puzzle you play right in your browser</p>
+    </header>
+    <div class="card">
+      <div class="meta">
+        <span>Effective date</span><b>December 26, 2026</b>
+        <span>Developer</span><b>dd오빠</b>
+        <span>Applies to</span><b>Landmark 3D / 랜드마크 조립 (<code>world-landmark-3d</code>) v0.8.3 — web · Pi Browser</b>
+      </div>
+
+      <h2><span class="num">1.</span>At a glance</h2>
+      <p>Landmark 3D needs no sign-up or login, and <b>does not ask for any personal information (name, email, phone, address, location, etc.) to play.</b> The game currently has no server, and everything it records stays <b>only in your browser (locally)</b>.</p>
+
+      <h2><span class="num">2.</span>Stored only on your device (localStorage)</h2>
+      <p>The following is kept only in your browser's <code>localStorage</code>. It is never sent to the developer or any third party.</p>
+      <ul>
+        <li>Game progress: each landmark and stage you have cleared — best score, previous score, today's score, grade and perfect count</li>
+        <li>Win / lose record per landmark: date, win or lose and stage (up to 500 entries)</li>
+        <li>Settings: language, sound on/off, vibration on/off, end-of-time warning on/off and brightness (1–5 levels), nickname</li>
+        <li>Daily check-in dates and Free Pass tickets, the daily Free Pass recharge count, the daily practice Eiffel Tower reward date, consecutive-failure count</li>
+        <li>Star rating and feedback: the rating, category and one-line comment you choose to write (up to 30 entries)</li>
+        <li>The index of the last encouragement quote shown</li>
+      </ul>
+      <p>This information never leaves your device. Clearing your browser's (or app's) site data deletes it.</p>
+
+      <h2><span class="num">3.</span>When the Pi SDK is connected (planned)</h2>
+      <p>If and when the Pi SDK is integrated, information will be used only as below. <b>It is not connected today; this policy will be updated first when that changes.</b></p>
+      <ul>
+        <li><b>Pi account:</b> your Pi <code>username</code> is used to confirm sign-in, sync records and leaderboards, and verify invite rewards. On public screens (invite code, leaderboard, etc.) only the first 3 characters and <code>***</code> are shown (e.g. <code>shi***</code>).</li>
+        <li><b>Payments and ads:</b> if paid features or Pi Ad Network ads are introduced, payments and ads are handled under Pi Network's policies and through the procedures Pi Browser provides. The developer does not collect or store payment details such as card numbers or wallet passphrases.</li>
+        <li><b>Server sync:</b> when signed in, stage records (landmark, stage, score, date, result) and the masked display name may be stored on the server for leaderboards and record sync.</li>
+      </ul>
+
+      <h2><span class="num">4.</span>Feedback</h2>
+      <p><b>Today</b>, the star rating and comment you leave in <code>⚙️ Settings → Share your heart · Rate</code> are <b>saved locally on this device only</b>, and you send them yourself with the <b>[Copy]</b> button. Nothing is sent to the developer automatically.</p>
+      <p><b>Later</b>, if a dedicated email is connected, only the rating, category and comment you <b>voluntarily submit</b> will be received. No personal contact details such as your email address are requested.</p>
+
+      <h2><span class="num">5.</span>No sale to third parties</h2>
+      <p>The developer does not sell, rent or trade personal information, and does not share it with third parties for advertising or analytics. The ads shown in the current version are simulated placeholders. If Pi Network services such as Pi Ad Network are introduced later, they will be handled under that provider's policies, and this policy will be updated first.</p>
+
+      <h2><span class="num">6.</span>Children and privacy</h2>
+      <p>So that anyone — children included — can play safely, the game does not ask for a name, email, phone number or location. Because no personally identifiable information is collected, no children's personal information is knowingly collected either.</p>
+
+      <h2><span class="num">7.</span>Contact</h2>
+      <p>Questions about this policy or the game can be sent to the <a class="inline" href="https://github.com/9703shs/world-landmark-3d/issues" target="_blank" rel="noopener">GitHub repository (9703shs/world-landmark-3d) issues</a> or through <code>⚙️ Settings → Share your heart · Rate</code> in the game.</p>
+
+      <h2><span class="num">8.</span>Changes and effective date</h2>
+      <p>If this policy changes, the updated text and its effective date will be posted on this page.</p>
+      <div class="note">Effective date: <b>December 26, 2026</b> · No earlier versions (first version).</div>
+    </div>
+    <div class="foot">
+      <nav class="foot-links" aria-label="Footer">
+        <a class="inline" href="./">Back to Game</a><span class="sep" aria-hidden="true">·</span><a class="inline" href="./terms.html">Terms of Service</a>
+      </nav>
+      <div><span class="seal">dd</span>Developer dd오빠 · dd오빠 Series · Landmark 3D</div>
+    </div>
+  </section>
+  <section id="docKo" lang="ko" hidden>
+    <header class="doc-head">
+      <span class="badge">🏛️ 랜드마크 조립 · 개인정보처리방침</span>
+      <h1>개인정보처리방침</h1>
+      <p class="sub">랜드마크 조립 (Landmark 3D) — 브라우저에서 바로 즐기는 3D 랜드마크 조립 퍼즐</p>
+    </header>
+    <div class="card">
+      <div class="meta">
+        <span>시행일</span><b>2026년 12월 26일</b>
+        <span>개발자</span><b>dd오빠</b>
+        <span>적용 대상</span><b>랜드마크 조립 · Landmark 3D (<code>world-landmark-3d</code>) v0.8.3 — 웹 · Pi 브라우저</b>
+      </div>
+
+      <h2><span class="num">1.</span>한눈에 보기</h2>
+      <p>랜드마크 조립은 회원가입과 로그인이 필요 없고, <b>게임을 즐기는 데 필요한 개인정보(이름·이메일·전화번호·주소·위치 등)를 요구하지 않습니다.</b> 지금 이 게임은 서버가 없으며, 게임에서 생기는 모든 기록은 <b>사용자의 브라우저에만(로컬)</b> 저장됩니다.</p>
+
+      <h2><span class="num">2.</span>기기에만 저장되는 정보 (localStorage)</h2>
+      <p>아래 정보는 사용자의 기기 브라우저가 제공하는 <code>localStorage</code>에만 저장되며, 개발자나 제3자에게 전송되지 않습니다.</p>
+      <ul>
+        <li>게임 진행: 완성한 랜드마크·단계별 기록 — 최고 점수, 직전 점수, 오늘 점수, 등급(S·A·B·C), 퍼펙트 수</li>
+        <li>랜드마크별 승·패 전적: 날짜, 승/패, 단계 (최대 500건)</li>
+        <li>게임 설정: 언어, 효과음 켜기/끄기, 진동 켜기/끄기, 시간 임박 경고 켜기/끄기와 밝기(1~5단계), 닉네임</li>
+        <li>출석 체크 날짜와 프리패스권 보유 수, 하루 프리패스권 충전 횟수, 연습 에펠탑 하루 1회 보상 날짜, 연속 실패 횟수</li>
+        <li>별점과 의견: 사용자가 직접 남긴 별점·분류·한 줄 의견 초안(최대 30건)</li>
+        <li>마지막으로 보여 드린 응원 문장 번호</li>
+      </ul>
+      <p>이 정보는 사용자의 기기를 떠나지 않으며, 브라우저 또는 앱의 사이트 데이터를 지우면 함께 삭제됩니다.</p>
+
+      <h2><span class="num">3.</span>Pi SDK 연동 시 (예정)</h2>
+      <p>추후 Pi SDK를 연동하면 아래 범위에서만 정보가 처리됩니다. <b>현재는 연동 전이며, 연동 시 이 방침을 먼저 갱신합니다.</b></p>
+      <ul>
+        <li><b>Pi 계정:</b> Pi 로그인의 <code>username</code>을 로그인 확인, 전적·랭킹 동기화, 친구 초대 보상 확인에 사용합니다. 공개 화면(초대 코드·랭킹 등)에는 앞 3글자와 <code>***</code>만 표시합니다(예: <code>shi***</code>).</li>
+        <li><b>결제·광고:</b> 유료 기능이나 Pi Ad Network 광고가 도입되는 경우, 결제와 광고 처리는 Pi Network의 정책과 Pi 브라우저가 제공하는 절차를 따릅니다. 카드번호·지갑 비밀구절 같은 결제 정보는 개발자가 직접 수집하거나 저장하지 않습니다.</li>
+        <li><b>서버 동기화:</b> 로그인 시 랭킹·전적 동기화를 위해 단계 기록(랜드마크·단계·점수·날짜·결과)과 마스킹된 표시 이름이 서버에 저장될 수 있습니다.</li>
+      </ul>
+
+      <h2><span class="num">4.</span>의견 보내기</h2>
+      <p><b>지금은</b> <code>⚙️ 설정 → 마음 전하기 · 별점</code>에서 남긴 별점과 의견이 <b>이 기기에만 로컬 저장</b>되고, 사용자가 <b>[복사]</b>를 눌러 직접 전달하는 방식입니다. 개발자에게 자동으로 전송되지 않습니다.</p>
+      <p><b>향후</b> 전용 이메일을 연동하면, 사용자가 <b>자발적으로 제출한</b> 별점·분류·의견 내용만 수신합니다. 이메일 주소 등 개인 연락처는 따로 요구하지 않습니다.</p>
+
+      <h2><span class="num">5.</span>제3자 제공·판매 없음</h2>
+      <p>개발자는 개인정보를 판매·임대·거래하지 않으며, 광고·분석 등을 위해 제3자에게 제공하지 않습니다. 현재 버전의 광고 화면은 실제 광고가 아닌 모의 광고입니다. 추후 Pi Ad Network 등 Pi Network의 서비스가 도입되면 해당 제공자의 정책에 따라 처리되며, 이 방침을 먼저 갱신합니다.</p>
+
+      <h2><span class="num">6.</span>아동·개인정보 보호</h2>
+      <p>누구나(아동 포함) 안전하게 이용할 수 있도록 이름·이메일·전화번호·위치 등 개인정보를 입력받지 않습니다. 개인을 특정할 수 있는 정보를 수집하지 않으므로, 아동의 개인정보를 알면서 수집하는 일도 없습니다.</p>
+
+      <h2><span class="num">7.</span>문의 방법</h2>
+      <p>이 방침이나 게임에 대한 문의는 <a class="inline" href="https://github.com/9703shs/world-landmark-3d/issues" target="_blank" rel="noopener">GitHub 저장소(9703shs/world-landmark-3d) 이슈</a> 또는 게임 안의 <code>⚙️ 설정 → 마음 전하기 · 별점</code>으로 남겨 주세요.</p>
+
+      <h2><span class="num">8.</span>방침 변경과 시행일</h2>
+      <p>이 방침이 바뀌면 이 페이지에 바뀐 내용과 시행일을 게시합니다.</p>
+      <div class="note">시행일: <b>2026년 12월 26일</b> · 이전 버전의 방침은 없습니다(첫 시행).</div>
+    </div>
+    <div class="foot">
+      <nav class="foot-links" aria-label="Footer">
+        <a class="inline" href="./">게임으로 돌아가기</a><span class="sep" aria-hidden="true">·</span><a class="inline" href="./terms.html">이용약관</a>
+      </nav>
+      <div><span class="seal">dd</span>개발자 dd오빠 · dd오빠 시리즈 · 랜드마크 조립</div>
+    </div>
+  </section>
+</div>
+<script>
+(function () {
+  var tabKo = document.getElementById("tabKo");
+  var tabEn = document.getElementById("tabEn");
+  var docKo = document.getElementById("docKo");
+  var docEn = document.getElementById("docEn");
+  var backText = document.getElementById("backText");
+  var backLink = document.getElementById("backLink");
+  var docName = document.getElementById("docName");
+  function show(code, persist) {
+    var en = code !== "ko";
+    docKo.hidden = en;
+    docEn.hidden = !en;
+    tabKo.setAttribute("aria-pressed", en ? "false" : "true");
+    tabEn.setAttribute("aria-pressed", en ? "true" : "false");
+    document.documentElement.lang = en ? "en" : "ko";
+    backText.textContent = en ? "Back to the game" : "게임으로 돌아가기";
+    backLink.setAttribute("aria-label", en ? "Back to the game" : "게임으로 돌아가기");
+    document.title = en ? docName.dataset.en : docName.dataset.ko;
+    if (persist) { try { localStorage.setItem("landmarkLegal.lang", en ? "en" : "ko"); } catch (e) {} }
+  }
+  tabKo.addEventListener("click", function () { show("ko", true); });
+  tabEn.addEventListener("click", function () { show("en", true); });
+  var initial = "en";
+  try {
+    var saved = localStorage.getItem("landmarkLegal.lang");
+    if (saved === "ko" || saved === "en") initial = saved;
+  } catch (e) {}
+  show(initial, false);
+})();
+</script>
+</body>
+</html>
