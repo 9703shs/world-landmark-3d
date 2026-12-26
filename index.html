@@ -973,6 +973,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
       .fb-entry-btn { font-size: 14px; }
     }
     html[dir="rtl"] .fb-panel, html[dir="rtl"] .motto-text, html[dir="rtl"] .fb-saved { direction: rtl; }
+    /* 미니앱(Android·iPhone)에서 길게 눌러 복사할 수 있도록 전문은 선택 가능하게 */
+    .fb-textarea, .fb-export { user-select: text; -webkit-user-select: text; }
 
     /* 결과 화면 v4 — 가을 호수 노을 윤슬 풀배경(~56%) + 크림빛 베일 · 큰 흰 박스 없음 */
     #complete-modal, #gameover-modal {
@@ -9039,16 +9041,29 @@ Check your Browserslist config to be sure that your targets are set up correctly
         const ex = fbById('fbExport');
         if (!e) return;
         const body = e.subject + '\n' + (e.text || '');
-        copyTextSafe(body, () => {});
+        // 미니앱(Android·iPhone)에서는 navigator.clipboard 가 없거나 거부되므로,
+        //  복사를 시도함과 동시에 항상 전문을 선택 가능한 일반 텍스트로 펼쳐 길게 눌러 복사할 수 있게 한다.
+        let copiedOk = false;
         try {
-          if (ex) { ex.classList.add('hidden'); ex.textContent = ''; }
-          if (copyB) {
-            copyB.dataset.busy = '1';
-            copyB.textContent = t('fb.copied');
-            showToast(t('fb.copied'));
-            setTimeout(() => { delete copyB.dataset.busy; copyB.textContent = t('fb.copy'); }, 1800);
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(body).then(() => {}, () => {}).catch(() => {});
+            copiedOk = true;
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = body; ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+            document.body.appendChild(ta); ta.select();
+            try { copiedOk = document.execCommand('copy'); } catch (err) { copiedOk = false; }
+            document.body.removeChild(ta);
           }
-        } catch (err) {}
+        } catch (err) { copiedOk = false; }
+        if (ex) { ex.classList.remove('hidden'); ex.textContent = body; }
+        if (copyB) {
+          delete copyB.dataset.busy;
+          copyB.textContent = copiedOk ? t('fb.copied') : t('fb.copyFail');
+          showToast(copiedOk ? t('fb.copied') : t('fb.copyFail'));
+          setTimeout(() => { if (copyB && !copyB.dataset.busy) copyB.textContent = t('fb.copy'); }, 1800);
+        }
       }
       (function wireFeedback() {
         const entry = fbById('fbEntryBtn'), closeB = fbById('fbCloseBtn'), next = fbById('fbNextBtn');
