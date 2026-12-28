@@ -3828,9 +3828,11 @@ Check your Browserslist config to be sure that your targets are set up correctly
           name: '경복궁 근정전',
           badge: '#1',
           // v0.8.6 hotfix2: 시작·감상 화면 — 근정전 본체가 화면 가로 3/4(75%) · 눈높이 투시도(phi 1.42) · 4면 행각은 회전하며 화면 밖으로 자연스럽게 스쳐 지나감
+          // v0.8.6 hotfix4: 시작·감상 자동 회전을 정면 3/4 앞쪽 호(0.42 ± 0.50 rad ≈ -4.6°~52.6°) 안 왕복으로 제한 — 카메라가 북악산·인왕산 뒤로 넘어가 산이 근정전을 가리던 문제 원천 차단 (다른 19곳·에펠탑은 기존 360° 회전 그대로)
           camera: {
             theta: 0.42, phi: 1.42, radius: 46, targetY: 7.9,
-            fitFactor: 1.63, fitAdd: 0.10, fitMaxRadius: 280
+            fitFactor: 1.63, fitAdd: 0.10, fitMaxRadius: 280,
+            orbitSwing: { amp: 0.50, omega: 0.42 }
           },
           stages: [
             { stage: 1, pieceCount: 20, speedMul: 2.40, label: '입문' },
@@ -7369,12 +7371,13 @@ Check your Browserslist config to be sure that your targets are set up correctly
       // v0.8.6 TEST: 경복궁 근정전 전용 접촉 판정 창 (1~5단계 · 일반/히든) — 다른 19곳·연습 에펠탑은 기존 값 그대로
       // v0.8.6 hotfix2: 경복궁 근정전 전용 접촉 판정 창 — 이전보다 50% 더 좁힘 (1~5단계 · 일반/히든) — 다른 19곳·연습 에펠탑은 기존 값 그대로
       // v0.8.6 hotfix3: 경복궁 근정전 전용 접촉 판정 창 — hotfix2보다 +50% 넓힘 (1단계 p 0.09·g 0.18·o 0.27 … 5단계 p 0.045·g 0.0825·o 0.1275) · 속도(2.40/2.76/3.10/3.40/3.76×)는 그대로
+      // v0.8.6 hotfix4: 경복궁 근정전 전용 접촉 판정 창 역전 — 속도가 오를수록 완만하게 넓어짐 (1단계 p 0.08·g 0.16·o 0.24 → 5단계 p 0.10·g 0.20·o 0.30 · 히든 hp 0.055→0.068·hg 0.10→0.125·ho 0.15→0.19) · 속도(2.40/2.76/3.10/3.40/3.76×)는 그대로
       const GEUNJEONGGUNG_TEST_WINDOWS = [null,
-        { p: 0.09, g: 0.18, o: 0.27, hp: 0.06, hg: 0.0975, ho: 0.15 },
-        { p: 0.075, g: 0.135, o: 0.21, hp: 0.0525, hg: 0.09, ho: 0.135 },
-        { p: 0.06, g: 0.12, o: 0.18, hp: 0.045, hg: 0.0825, ho: 0.12 },
-        { p: 0.0525, g: 0.105, o: 0.15, hp: 0.045, hg: 0.075, ho: 0.1125 },
-        { p: 0.045, g: 0.0825, o: 0.1275, hp: 0.0375, hg: 0.0675, ho: 0.105 }
+        { p: 0.08, g: 0.16, o: 0.24, hp: 0.055, hg: 0.10, ho: 0.15 },
+        { p: 0.0825, g: 0.165, o: 0.25, hp: 0.058, hg: 0.105, ho: 0.155 },
+        { p: 0.0875, g: 0.175, o: 0.26, hp: 0.06, hg: 0.11, ho: 0.16 },
+        { p: 0.0925, g: 0.185, o: 0.28, hp: 0.063, hg: 0.115, ho: 0.175 },
+        { p: 0.10, g: 0.20, o: 0.30, hp: 0.068, hg: 0.125, ho: 0.19 }
       ];
       function getStageSpeedPct(stageNum, lm) {
         const useLm = lm || ((typeof activeLandmark !== 'undefined' && activeLandmark) ? activeLandmark : null);
@@ -8098,6 +8101,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
         // Automatic Box3 full-shot hero framing
         computeAutoFitCamera(lm, true);
+        camState.orbitPhase = 0; // v0.8.6 hotfix4: 경복궁 앞쪽 호 왕복은 늘 정면 3/4(theta 0.42)에서 출발
         camState.autoOrbit = !autoStart;
 
         applyLightMode();
@@ -10677,7 +10681,16 @@ Check your Browserslist config to be sure that your targets are set up correctly
           camState.goalTarget.copy(camState.target);
           if (k >= 1) camAutoFace.active = false;
         } else {
-          if (camState.autoOrbit) camState.goalTheta += dt * 0.22;
+          if (camState.autoOrbit) {
+            // v0.8.6 hotfix4: 경복궁 근정전 시작·감상 자동 회전은 앞쪽 호 왕복만 — 카메라가 북악산·인왕산 뒤로 절대 넘어가지 않는다 (다른 19곳·에펠탑은 기존 360° 회전 그대로)
+            const _oscCfg = (activeLandmark && activeLandmark.id === 'geunjeongjeon' && activeLandmark.camera && activeLandmark.camera.orbitSwing) ? activeLandmark.camera.orbitSwing : null;
+            if (_oscCfg) {
+              camState.orbitPhase = (typeof camState.orbitPhase === 'number' ? camState.orbitPhase : 0) + dt * _oscCfg.omega;
+              camState.goalTheta = activeLandmark.camera.theta + _oscCfg.amp * Math.sin(camState.orbitPhase);
+            } else {
+              camState.goalTheta += dt * 0.22;
+            }
+          }
           camState.theta += (camState.goalTheta - camState.theta) * Math.min(1, dt * 5.8);
           camState.phi += (camState.goalPhi - camState.phi) * Math.min(1, dt * 5.8);
           camState.radius += (camState.goalRadius - camState.radius) * Math.min(1, dt * 6.0);
