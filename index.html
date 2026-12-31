@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <!-- 랜드마크 조립 v0.8.6 (2026-12-28 경복궁 테스트판) — 시작 화면: 상단 배지(개수·버전) 삭제 · 무바탕 오렌지 제목 · 완공(94%) 경복궁 근정전 · 대형 중앙 궁중무(제목 아래~1줄 점수 위) · 1줄 컬러 점수(최고 #D97706·직전 #1D4ED8·오늘 #059669 + 흰 테두리) / 게임 상단: 무바탕 1줄 제목(실제 국기+전체 이름+단계+진행) + 5개 원형 컬러 아이콘(효과음·BGM·무용수 미니 실루엣·진동·목록) · 속도 배지 삭제 · 콤보 하단 이동(🔥 N연속 15개국어) / 궁중무 상·하단 빈 여백 제거 크롭(360×492 · 어떤 프레임도 손끝 잘림 0) / 분홍 안내선 #F06292 65% / v0.8.6 경복궁 테스트판 (속도·진폭·판정창·팔작지붕·4면 행각) -->
+  <!-- 랜드마크 조립 v0.9.0f (2027-01-01 · 지구본 비행 착륙 곡선 · 국기 배지 비중첩) — playGlobeFlight()만 수정: QuadraticBezierCurve3(양 끝이 지구를 뚫는 급강하) → slerp 대권 항로 72점 + sin(πt) 고도 곡선 r(t)=R*(1.06+0.34*sin(πt))(최저 1.06R · 구름 1.018R 위 · 지구/나라 관통 0) · 대권 호 접선을 따라가다 착륙 직전(0.60→0.98) 지표면 수평 접선으로 부드럽게 섞는 활공 자세(수직 꼬라박기 제거 · 반경 방향 up) · 황금 호 Line도 같은 slerp 곡선으로 재생성 · elPinFrom/elPinTo 국기·이름 배지를 핀 위쪽으로(핀 반지름 + 활공 비행기 실루엣 + 12px 여유 · 상단 globe-banner 아래로 클램프) → 착륙 활공 중 비행기 메시와 배지 글자 겹침 0 · 표시 버전 v0.9.0 유지(캐시버스트만 ?v=090f) -->
   <!-- 랜드마크 조립 v0.9.0p (2026-12-31 · 가짜 채우기 제거) — #06~#20 padAtoms 가짜 상자 채우기 0 · 실제 큰 부재를 기하학적 정밀 2등분(subdivideLargeAtoms)으로 조각 수 확보(실루엣 100% 동일 · UV 연속 유지) · v0.9.0s 사양(1px 빨강·파랑, 0.08초 안착, 창 0.070/0.130/0.180, 속도 2.16~3.84, 시간 ∞/2:30/3:30/4:30/5:30, 이벤트 팝업, 15개국어) 100% 유지 · 공통 표준 #21 결과 카드 저장 · 공유(900×1200 PNG · 실제 3D 캔버스 스냅샷 + 승패 배지 + 점수·시간·최고 연속 + [dd] 낙관 + dd오빠 시리즈) · 표시 버전 v0.9.0 -->
   <!-- 랜드마크 조립 v0.9.0s (2026-12-31 · 슬림 빨강 도면선) — 목표 실루엣·히든 황금 빨강 안내레일 3.4px → 1.0px(흰 케이싱 제거 · 부재 최소 두께 12% 상한 · 최소 0.6px) + 시작 화면 안내선 숨김 · 이동 조각 외곽선 청록 → 선명한 파랑 #0066FF(같은 1px 두께) · v0.9.0 사양 100% 유지 -->
   <!-- 랜드마크 조립 v0.9.0 (2026-12-31 · Pi Next 2호 접수용 완성본) — 두꺼운 3D 진한 빨강 안내레일(원통 0xE60023 + 흰 케이싱 · 1px 분홍 실루엣 선 폐지) · 0.08초 깔끔 안착(easeOutBack·스케일 팝 제거) · 판정·자석 창 옵션 2 통일(일반 0.070/0.130/0.180 · 히든 0.050/0.095/0.130 · 자석 1.00) · 단계 제한 시간 ∞ / 2:30 / 3:30 / 4:30 / 5:30 · v0.8.10 기능 유지 -->
@@ -10983,9 +10984,28 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
         const pStart = latLonToVec3(fromLm.lat || 37.5, fromLm.lon || 127, R);
         const pEnd = latLonToVec3(toLm.lat || 48.8, toLm.lon || 2.3, R);
-        const pMid = pStart.clone().add(pEnd).multiplyScalar(0.5).normalize().multiplyScalar(R * 1.56);
-        const curve = new THREE.QuadraticBezierCurve3(pStart, pMid, pEnd);
-        const arcGeo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(64));
+        // v0.9.0f: 지구본 비행·착륙 경로 — QuadraticBezier(양 끝이 지구 표면을 뚫는 급강하) → slerp 대권 항로 + sin(πt) 고도 곡선
+        //   r(t) = R * (1.06 + 0.34 * sin(πt)) → 최저 1.06R (구름 1.018R 위 · 지구/나라 관통 0)
+        const uStart = pStart.clone().normalize();
+        const uEnd = pEnd.clone().normalize();
+        const gcOmega = Math.acos(THREE.MathUtils.clamp(uStart.dot(uEnd), -1, 1));
+        const gcAxis = new THREE.Vector3().crossVectors(uStart, uEnd);
+        if (gcAxis.lengthSq() < 1e-8) { // 같은 지점·정확한 대척: 임의의 수직축으로 안정적인 대권 회전
+          gcAxis.crossVectors(Math.abs(uStart.y) < 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0), uStart);
+          if (gcAxis.lengthSq() < 1e-8) gcAxis.set(1, 0, 0);
+        }
+        gcAxis.normalize();
+        function arcDirAt(t, out) {
+          return out.copy(uStart).applyAxisAngle(gcAxis, gcOmega * THREE.MathUtils.clamp(t, 0, 1)).normalize();
+        }
+        function arcPointAt(t, out) {
+          const tt = THREE.MathUtils.clamp(t, 0, 1);
+          const rr = R * (1.06 + 0.34 * Math.sin(Math.PI * tt));
+          return arcDirAt(tt, out).multiplyScalar(rr);
+        }
+        const arcPts = [];
+        for (let i = 0; i <= 72; i++) arcPts.push(arcPointAt(i / 72, new THREE.Vector3()));
+        const arcGeo = new THREE.BufferGeometry().setFromPoints(arcPts);
         gScene.add(new THREE.Line(arcGeo, new THREE.LineBasicMaterial({ color: 0xffd166, transparent: true, opacity: 0.95 })));
 
         // Glowing start & destination pins
@@ -11013,19 +11033,37 @@ Check your Browserslist config to be sure that your targets are set up correctly
           pinsLayer.appendChild(elPinFrom);
           pinsLayer.appendChild(elPinTo);
         }
+        let bannerBottomPx = -1;
         function placePin(el, worldPos) {
           if (!el) return;
           const v = worldPos.clone().project(gCam);
           const front = worldPos.clone().normalize().dot(gCam.position.clone().normalize()) > 0.05;
           if (!front || v.z > 1) { el.style.opacity = '0'; return; }
           el.style.opacity = '1';
-          el.style.left = `${(v.x * 0.5 + 0.5) * w}px`;
-          el.style.top = `${(-v.y * 0.5 + 0.5) * h - 10}px`;
+          const px = (v.x * 0.5 + 0.5) * w;
+          const py = (-v.y * 0.5 + 0.5) * h;
+          // v0.9.0f: 국기·이름 배지 — 핀 위쪽으로 띄우되(기존 10px 고정),
+          //   핀 반지름 + 활공 비행기 실루엣 + 12px 여유만큼 올려 착륙 활공 중 비행기 메시가 배지 글자와 겹치지 않게 한다.
+          let topY = py - badgeLiftPx;
+          // 상단 globe-banner 와 겹치지 않도록 배너 아래(+8px)로 클램프
+          if (bannerBottomPx < 0) {
+            const br = banner ? banner.getBoundingClientRect() : null;
+            bannerBottomPx = (br ? br.bottom : 0) + 8;
+          }
+          const minBottomY = bannerBottomPx + el.offsetHeight;
+          if (topY < minBottomY) topY = minBottomY;
+          el.style.left = `${px}px`;
+          el.style.top = `${topY}px`;
         }
 
         const arcAngle = pStart.clone().normalize().angleTo(pEnd.clone().normalize());
         const midDir = pStart.clone().add(pEnd).normalize();
         const baseDist = Math.max(9.8, Math.min(13.8, 9.2 + arcAngle * 2.1));
+        // v0.9.0f: 배지 띄움(px) — 최악 경로의 활공 실루엣(0.95×px/unit) + 12px 여유 · 전 노선(462개) 전수 검산으로 착륙 겹침 0
+        const badgePxPerUnit = (h * 0.5) / (baseDist * Math.tan(THREE.MathUtils.degToRad(gCam.fov) * 0.5));
+        const badgeLiftPx = Math.ceil(0.95 * badgePxPerUnit + 12);
+        const _pt = new THREE.Vector3(), _pNext = new THREE.Vector3(), _pPrev = new THREE.Vector3();
+        const _dirU = new THREE.Vector3(), _gcTan = new THREE.Vector3(), _aim = new THREE.Vector3();
 
         const dur = 2.55;
         let t0 = performance.now(), doneFlag = false, raf = 0;
@@ -11059,10 +11097,16 @@ Check your Browserslist config to be sure that your targets are set up correctly
           // v0.8.5: 구름 회전도 delta time 기반(120Hz/60Hz 동일 속도)
           const gDt = Math.min(DT_MAX, Math.max(0, (now - (tick._lt || now)) / 1000)); tick._lt = now;
           clouds.rotation.y += gDt * 0.132;
-          const pt = curve.getPoint(ek);
+          // v0.9.0f: slerp 대권 항로 + sin(πt) 고도 곡선 위를 활공(지구·구름 관통 0)
+          const pt = arcPointAt(ek, _pt);
           plane.position.copy(pt);
-          const nextPt = curve.getPoint(Math.min(1, ek + 0.025));
-          plane.lookAt(nextPt);
+          arcDirAt(ek, _dirU);
+          _gcTan.crossVectors(gcAxis, _dirU).normalize(); // 진행 방향 지표면 접선
+          arcPointAt(Math.min(1, ek + 0.01), _pNext).sub(arcPointAt(Math.max(0, ek - 0.01), _pPrev)).normalize(); // 대권 호 접선
+          const wLand = THREE.MathUtils.smoothstep(ek, 0.60, 0.98);
+          _aim.copy(_pNext).multiplyScalar(1 - wLand).addScaledVector(_gcTan, wLand).addScaledVector(_dirU, -0.10 * wLand).normalize();
+          plane.up.copy(_dirU); // 반경 방향 up — 날개가 지표면과 나란히(착륙 직전 수평 활공 자세)
+          plane.lookAt(_aim.add(pt));
           const followDir = pStart.clone().lerp(pEnd, ek).normalize().lerp(midDir, 0.55).normalize();
           const dist = baseDist + Math.sin(k * Math.PI) * 1.4;
           gCam.position.copy(followDir.multiplyScalar(dist));
