@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <!-- 랜드마크 조립 v0.8.6 (2026-12-28 경복궁 테스트판) — 시작 화면: 상단 배지(개수·버전) 삭제 · 무바탕 오렌지 제목 · 완공(94%) 경복궁 근정전 · 대형 중앙 궁중무(제목 아래~1줄 점수 위) · 1줄 컬러 점수(최고 #D97706·직전 #1D4ED8·오늘 #059669 + 흰 테두리) / 게임 상단: 무바탕 1줄 제목(실제 국기+전체 이름+단계+진행) + 5개 원형 컬러 아이콘(효과음·BGM·무용수 미니 실루엣·진동·목록) · 속도 배지 삭제 · 콤보 하단 이동(🔥 N연속 15개국어) / 궁중무 상·하단 빈 여백 제거 크롭(360×492 · 어떤 프레임도 손끝 잘림 0) / 분홍 안내선 #F06292 65% / v0.8.6 경복궁 테스트판 (속도·진폭·판정창·팔작지붕·4면 행각) -->
+  <!-- 랜드마크 조립 v0.9.0s (2026-12-31 · 슬림 빨강 도면선) — 목표 실루엣·히든 황금 빨강 안내레일 3.4px → 1.0px(흰 케이싱 제거 · 부재 최소 두께 12% 상한 · 최소 0.6px) + 시작 화면 안내선 숨김 · 이동 조각 외곽선 청록 → 선명한 파랑 #0066FF(같은 1px 두께) · v0.9.0 사양 100% 유지 -->
   <!-- 랜드마크 조립 v0.9.0 (2026-12-31 · Pi Next 2호 접수용 완성본) — 두꺼운 3D 진한 빨강 안내레일(원통 0xE60023 + 흰 케이싱 · 1px 분홍 실루엣 선 폐지) · 0.08초 깔끔 안착(easeOutBack·스케일 팝 제거) · 판정·자석 창 옵션 2 통일(일반 0.070/0.130/0.180 · 히든 0.050/0.095/0.130 · 자석 1.00) · 단계 제한 시간 ∞ / 2:30 / 3:30 / 4:30 / 5:30 · v0.8.10 기능 유지 -->
   <!-- 랜드마크 조립 v0.8.10 (2026-12-31) — 시즌 1 20곳 번호별 속도 배율(0.92~1.08×) 폐지(#1=#20 동일 속도) · 통일 속도 +20%(2.16/2.58/3.00/3.42/3.84× · 에펠탑 연습 1.62/2.10/2.58× · 숭례문 레거시 표 정리) · 판정·자석 창 추가 -20%(일반 0.090/0.192/0.307 · 히든 0.064/0.134/0.218 · 자석 1.00) · 단계 제한 시간 1단계 ∞ · 2단계 2:00 · 3단계 3:00 · 4단계 4:00 · 5단계 5:00 · v0.8.9 기능 유지 -->
   <!-- 랜드마크 조립 v0.8.9 (2026-12-31) — 시즌 1 20곳 판정·자석 창 통일(일반 P 0.112/G 0.240/O 0.384 · 히든 0.080/0.168/0.272 · 자석 배율 1.00 — 경복궁 전용 좁은 창·부재 크기 0.50× 벌칙 제거) · 이벤트 팝업 바깥 탭 닫힘 확인 · 단계 속도(1.80~3.20×)·에펠탑 연습(1.35/1.75/2.15×) 불변 · v0.8.8 기준 유지 -->
@@ -3517,21 +3518,22 @@ Check your Browserslist config to be sure that your targets are set up correctly
         warmGlow: new THREE.MeshStandardMaterial({ color: 0xfff0c9, emissive: 0xffb347, emissiveIntensity: 0.08, roughness: 0.3 }),
         // Pure Hollow Wireframe Blueprint & Always-Visible X-Ray Target Highlight (v0.7.0)
         blueprintFill: new THREE.MeshBasicMaterial({ color: 0x7fd4ff, transparent: true, opacity: 0.0, depthWrite: false, colorWrite: false }),
-        blueprintEdge: new THREE.LineBasicMaterial({ color: 0x63bff0, transparent: true, opacity: 0.62, depthWrite: false }), // v0.8.7: 밝은 석재 바닥(4/20) 위에서도 또렷하게 살짝 진하게
+        blueprintEdge: new THREE.LineBasicMaterial({ color: new THREE.Color(0x0066ff).convertSRGBToLinear(), transparent: true, opacity: 0.24, depthWrite: false, toneMapped: false }), // v0.9.0s: 하늘색 0x63bff0 → 선명한 파랑 #0066FF (이동 조각 외곽선과 같은 1px · 미배치 고스트는 옅게)
         targetHighlight: new THREE.MeshBasicMaterial({ color: 0xff003c, transparent: true, opacity: 0.0, depthTest: false, depthWrite: false, colorWrite: false }),
         ghostWire: new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.96, depthTest: false, depthWrite: false }),
-        // v0.9.0: 분홍 1px 실루엣 안내선(#F06292 LineBasicMaterial) 폐지 → 두께 있는 3D 진한 빨강 봉(원통) 안내레일 + 얇은 흰 테두리 케이싱
-        //  · 모바일 WebGL의 LineBasicMaterial은 색과 무관하게 1px 머리카락 굵기로만 그려져 밝은 하늘·석재 위에서 연한 분홍처럼 흐려 보임
-        //  · 화면 412×915 기준 빨강 봉 지름 ~3.4px · 흰 케이싱 포함 ~5.6px (카메라 거리·자동 줌에 맞춰 매 프레임 두께 보정)
+        // v0.9.0s: 슬림 빨강 도면선 안내레일 — 진한 빨강(#E60023 sRGB 보정) 3D 원통, 지름 1.0 기기픽셀(= 이동 조각 파랑 1px 선과 같은 두께)
+        //  · 흰 케이싱 제거(GUIDE_RAIL_PX_CASE = 0) — 가는 기둥이 뚱뚱한 소시지가 되지 않는다
+        //  · 부재 최소 두께 12% 상한 · 최소 0.6px 바닥 (카메라 거리·자동 줌·기기 픽셀비에 맞춰 매 프레임 보정)
         guideRailRed: new THREE.MeshBasicMaterial({ color: new THREE.Color(0xe60023).convertSRGBToLinear(), transparent: true, opacity: 0.96, depthTest: false, depthWrite: false, toneMapped: false }), // sRGB→linear: 화면 픽셀이 정확히 #E60023 진한 빨강으로 보이게
-        guideRailCase: new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.92, depthTest: false, depthWrite: false, toneMapped: false }),
+        guideRailCase: new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.92, depthTest: false, depthWrite: false, toneMapped: false }), // v0.9.0s: 미사용 (GUIDE_RAIL_PX_CASE = 0 · 흰 케이싱 제거)
         targetCapSky: new THREE.MeshBasicMaterial({ color: 0x0079d1, transparent: true, opacity: 0.66, toneMapped: false, side: THREE.DoubleSide, depthTest: false, depthWrite: false }), // v0.8.7: 4/20 밝은 석재 위 시인성 소폭 상향
         // v0.7.0 Occluded-only X-ray materials for active moving blocks (GreaterDepth: invisible on front faces, visible only behind/inside placed meshes)
-        movingXrayEdge: new THREE.LineBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: 0.94, depthTest: true, depthFunc: THREE.GreaterDepth, depthWrite: false, toneMapped: false }),
-        movingXrayFill: new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.16, depthTest: true, depthFunc: THREE.GreaterDepth, depthWrite: false, side: THREE.FrontSide, toneMapped: false }),
+        // v0.9.0s: 청록(0x00e5ff / 0x38bdf8) → 선명한 파랑 #0066FF (목표 빨강 안내선과 같은 1px 두께 · sRGB 보정)
+        movingXrayEdge: new THREE.LineBasicMaterial({ color: new THREE.Color(0x0066ff).convertSRGBToLinear(), transparent: true, opacity: 0.94, depthTest: true, depthFunc: THREE.GreaterDepth, depthWrite: false, toneMapped: false }),
+        movingXrayFill: new THREE.MeshBasicMaterial({ color: new THREE.Color(0x0066ff).convertSRGBToLinear(), transparent: true, opacity: 0.16, depthTest: true, depthFunc: THREE.GreaterDepth, depthWrite: false, side: THREE.FrontSide, toneMapped: false }),
         // v0.7.0 Hidden Gold Block shimmering material (reverted cleanly to original material on snap)
         hiddenGoldMat: new THREE.MeshStandardMaterial({ color: 0xffd54f, emissive: 0xd97706, emissiveIntensity: 0.44, roughness: 0.18, metalness: 0.92, envMapIntensity: 1.55 }),
-        // v0.9.0: 히든 황금 블록 테두리(0xff1744 1px 실선)도 같은 3D 진한 빨강 봉 레일로 교체
+        // v0.9.0: 히든 황금 블록 테두리(0xff1744 1px 실선)도 같은 3D 진한 빨강 봉 레일로 교체 · v0.9.0s: 같은 슬림 도면선(케이싱 없음)
         goldRailRed: new THREE.MeshBasicMaterial({ color: new THREE.Color(0xe60023).convertSRGBToLinear(), transparent: true, opacity: 0.96, depthTest: true, depthWrite: false, toneMapped: false }),
         goldRailCase: new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.92, depthTest: true, depthWrite: false, toneMapped: false }),
         // v0.8.4: 경복궁 근정전 — 흰 화강암 월대·석난간 · 흰 분합문 회벽 · 勤政殿 현판
@@ -7234,7 +7236,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         rimLight.color.setHex(0x7dbaff); rimLight.intensity = 0.34;
         nightGlow.intensity = 0; mats.warmGlow.emissiveIntensity = 0.04;
         mats.blueprintFill.opacity = 0.0;
-        if (mats.blueprintEdge) { mats.blueprintEdge.color.setHex(0x9be2ff); mats.blueprintEdge.opacity = 0.32; }
+        if (mats.blueprintEdge) { mats.blueprintEdge.color.setHex(0x0066ff).convertSRGBToLinear(); mats.blueprintEdge.opacity = 0.12; } // v0.9.0s: 연하늘 0x9be2ff(0.32) → 파랑 #0066FF(0.12 · 미배치 고스트는 옅게 · 이동 조각 파랑이 주인공)
         renderer.toneMappingExposure = 0.92;
       }
 
@@ -7678,12 +7680,16 @@ Check your Browserslist config to be sure that your targets are set up correctly
         }
       }
       // ============================================================
-      // v0.9.0: 두께 있는 3D 진한 빨강 안내레일 (분홍 1px 실루엣 선 교체)
-      //  · 모바일 WebGL LineBasicMaterial은 무조건 1px → 원통(InstancedMesh) 레일로 교체
-      //  · 빨강 0xe60023 봉(지름 ~3.4px) + 얇은 흰 케이싱(전체 ~5.6px) · 화면 412×915 기준
+      // v0.9.0s: 슬림 빨강 도면선 안내레일 (v0.9.0 두꺼운 빨강/흰 소시지 레일 → 날렵한 CAD 도면선)
+      //  · 빨강 0xe60023(sRGB→linear) 원통 InstancedMesh · 지름 1.0 기기픽셀 = 이동 조각 파랑 외곽선(WebGL 1px 선)과 같은 두께
+      //  · 흰 케이싱 제거(GUIDE_RAIL_PX_CASE = 0) — 가는 기둥이 뚱뚱해지지 않는다
+      //  · 부재 최소 두께(minDim) 비례 상한: 원통 지름 ≤ 12% × 부재 최소 두께 · 최소 0.6px 바닥(보이되 얇게)
+      //  · 시작 화면(어트랙트, !gameStarted)에서는 숨김 — 경복궁 근정전 지붕이 깨끗하게
       // ============================================================
-      const GUIDE_RAIL_PX_RED = 3.4;
-      const GUIDE_RAIL_PX_CASE = 5.6;
+      const GUIDE_RAIL_PX_RED = 1.0;   // 이동 조각 파랑 외곽선(LineBasicMaterial 1px)과 같은 두께 — 기기 픽셀(드로잉 버퍼) 기준
+      const GUIDE_RAIL_PX_CASE = 0;    // 흰 케이싱 없음 (v0.9.0 5.6px 케이싱 폐지)
+      const GUIDE_RAIL_PX_MIN = 0.6;   // 아무리 가늘어도 보이는 최소 지름(기기 픽셀)
+      const GUIDE_RAIL_WIDTH_RATIO = 0.12; // 원통 지름 ≤ 부재 최소 두께의 12%
       const GUIDE_RAIL_UNIT_GEO = new THREE.CylinderGeometry(1, 1, 1, 8, 1, true);
       const _GUIDE_RAIL_UP = new THREE.Vector3(0, 1, 0);
       function setGuideRailRadius(inst, radius) {
@@ -7708,6 +7714,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         inst.userData._railLens = segments.map((sg) => sg.len);
         inst.frustumCulled = false;
         inst.renderOrder = renderOrder;
+        inst.visible = false; // v0.9.0s: 시작 화면에서는 숨김 — 첫 프레임 전 updateGuideRailThickness가 gameStarted로 다시 켠다
         setGuideRailRadius(inst, initRadius);
         return inst;
       }
@@ -7731,6 +7738,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
           if (!ch.isMesh || !ch.geometry) return;
           if (ch.userData && (ch.userData._isArchTrim || ch.userData._isGuideRail || ch.userData._isMovingXray || ch.userData._isGoldOutline)) return;
           if (ch.material === mats.targetCapSky) return;
+          if (ch.material === mats.guideRailRed || ch.material === mats.guideRailCase) return;
           rel.multiplyMatrices(inv, ch.matrixWorld);
           const eGeo = new THREE.EdgesGeometry(ch.geometry, 24);
           const pos = eGeo.attributes.position;
@@ -7758,32 +7766,71 @@ Check your Browserslist config to be sure that your targets are set up correctly
         });
         return segs;
       }
+      function guideRailViewportPxH() {
+        // v0.9.0s: 드로잉 버퍼 높이(기기 픽셀) — WebGL LineBasicMaterial 1px 선과 같은 단위로 두께를 맞춘다
+        const el = renderer && renderer.domElement;
+        if (el && el.height) return el.height;
+        return Math.max(1, Math.round((window.innerHeight || 915) * Math.min(window.devicePixelRatio || 1, 2)));
+      }
       function guideRailRadiusForPx(pxDiameter, worldCenter) {
-        const h = (renderer && renderer.domElement && renderer.domElement.clientHeight) || window.innerHeight || 915;
+        const h = guideRailViewportPxH();
         const dist = Math.max(0.5, camera.position.distanceTo(worldCenter));
         const tanHalf = Math.tan(THREE.MathUtils.degToRad(camera.fov) * 0.5);
         return Math.max(0.004, Math.min(0.6, pxDiameter * dist * tanHalf / h));
       }
-      function refreshGuideRailSet(set, worldCenter) {
+      function guideRailRadiusForPiece(pxDiameter, worldCenter, minDim) {
+        // v0.9.0s: 부재 최소 두께 비례 상한(지름 ≤ 12% × minDim) + 최소 0.6px 바닥
+        let r = guideRailRadiusForPx(pxDiameter, worldCenter);
+        if (minDim && minDim > 0) {
+          const rCap = minDim * GUIDE_RAIL_WIDTH_RATIO * 0.5;
+          if (r > rCap) r = rCap;
+        }
+        const rFloor = guideRailRadiusForPx(GUIDE_RAIL_PX_MIN, worldCenter);
+        if (r < rFloor) r = rFloor;
+        return Math.max(0.004, r);
+      }
+      function refreshGuideRailSet(set, worldCenter, minDim) {
         if (!set || !set.redMesh) return;
-        const rRed = guideRailRadiusForPx(GUIDE_RAIL_PX_RED, worldCenter);
-        const rCase = guideRailRadiusForPx(GUIDE_RAIL_PX_CASE, worldCenter);
-        if (Math.abs((set.redRad || 0) - rRed) > rRed * 0.05 || Math.abs((set.caseRad || 0) - rCase) > rCase * 0.05) {
+        const rRed = guideRailRadiusForPiece(GUIDE_RAIL_PX_RED, worldCenter, minDim);
+        if (Math.abs((set.redRad || 0) - rRed) > rRed * 0.05) {
           setGuideRailRadius(set.redMesh, rRed);
-          if (set.caseMesh) setGuideRailRadius(set.caseMesh, rCase);
-          set.redRad = rRed; set.caseRad = rCase;
+          set.redRad = rRed;
+        }
+        if (GUIDE_RAIL_PX_CASE > 0 && set.caseMesh) {
+          const rCase = guideRailRadiusForPx(GUIDE_RAIL_PX_CASE, worldCenter);
+          if (Math.abs((set.caseRad || 0) - rCase) > rCase * 0.05) {
+            setGuideRailRadius(set.caseMesh, rCase);
+            set.caseRad = rCase;
+          }
         }
       }
       const _guideRailCenter = new THREE.Vector3();
       function updateGuideRailThickness() {
         if (!pieces || !pieces.length) return;
+        const railsOn = Boolean(gameStarted); // v0.9.0s: 시작 화면 어트랙트(!gameStarted)에서는 빨간 안내선 숨김
         for (let i = 0; i < pieces.length; i++) {
           const p = pieces[i];
-          if (p.guideRailSet && p.targetShape && p.targetShape.visible) refreshGuideRailSet(p.guideRailSet, p.center);
+          const set = p.guideRailSet;
+          if (!railsOn && attract.active) {
+            // v0.9.0s: 시작 화면 어트랙트에서는 목표 실루엣(하늘색 캡 포함)·미배치 고스트까지 모두 숨김 — 경복궁 근정전 지붕이 완전히 깨끗하게
+            if (p.targetShape && p.targetShape.visible) p.targetShape.visible = false;
+            if (p.blueprintMesh && p.blueprintMesh.visible) p.blueprintMesh.visible = false;
+          }
+          if (set) {
+            if (set.redMesh) set.redMesh.visible = railsOn;
+            if (set.caseMesh) set.caseMesh.visible = railsOn && GUIDE_RAIL_PX_CASE > 0;
+            if (railsOn && p.targetShape && p.targetShape.visible) refreshGuideRailSet(set, p.center, p.guideRailMinDim);
+          }
+          const xg = p.mesh && p.mesh.userData ? p.mesh.userData._xrayGroup : null;
+          if (xg) xg.visible = railsOn; // v0.9.0s: 시작 화면 어트랙트에서는 이동 조각 파랑 외곽선(X-ray)도 숨김 — 근정전 지붕이 깨끗하게
           const gs = p.mesh && p.mesh.userData ? p.mesh.userData._goldRailSet : null;
-          if (gs && p.mesh.visible) {
-            _guideRailCenter.set(p.center.x + p.mesh.position.x, p.center.y + p.mesh.position.y, p.center.z + p.mesh.position.z);
-            refreshGuideRailSet(gs, _guideRailCenter);
+          if (gs) {
+            if (gs.redMesh) gs.redMesh.visible = railsOn;
+            if (gs.caseMesh) gs.caseMesh.visible = railsOn && GUIDE_RAIL_PX_CASE > 0;
+            if (railsOn && p.mesh.visible) {
+              _guideRailCenter.set(p.center.x + p.mesh.position.x, p.center.y + p.mesh.position.y, p.center.z + p.mesh.position.z);
+              refreshGuideRailSet(gs, _guideRailCenter, p.guideRailMinDim);
+            }
           }
         }
       }
@@ -7821,16 +7868,16 @@ Check your Browserslist config to be sure that your targets are set up correctly
           relMat.multiplyMatrices(invRoot, ch.matrixWorld);
           entries.push({ geo: ch.geometry, rel: relMat.clone() });
         });
-        // v0.9.0: 0xff1744 1px 실선 → 3D 진한 빨강 봉 레일 + 얇은 흰 케이싱 (InstancedMesh 2겹)
+        // v0.9.0s: 히든 황금 테두리도 같은 슬림 빨강 도면선(0xe60023 · 1.0px · 흰 케이싱 없음 · 부재 최소 두께 12% 상한)
         const segs = collectRailSegmentsFromEntries(entries);
-        const railCase = makeGuideRailInstanced(segs, mats.goldRailCase, 0.05, 996, 'gold-rail-case');
-        const railRed = makeGuideRailInstanced(segs, mats.goldRailRed, 0.034, 997, 'gold-rail-red');
+        const railCase = GUIDE_RAIL_PX_CASE > 0 ? makeGuideRailInstanced(segs, mats.goldRailCase, 0.05, 996, 'gold-rail-case') : null;
+        const railRed = makeGuideRailInstanced(segs, mats.goldRailRed, 0.02, 997, 'gold-rail-red');
         if (railCase) outlineGroup.add(railCase);
         if (railRed) outlineGroup.add(railRed);
         piece.mesh.add(outlineGroup);
         piece.mesh.userData._goldOutlineGroup = outlineGroup;
         piece.mesh.userData._goldOutlineGeos = geos;
-        piece.mesh.userData._goldRailSet = { redMesh: railRed, caseMesh: railCase, redRad: 0.034, caseRad: 0.05 };
+        piece.mesh.userData._goldRailSet = { redMesh: railRed, caseMesh: railCase, redRad: 0.02, caseRad: 0 };
       }
       function applyHiddenGoldMaterial(piece) {
         if (!piece || !piece.mesh) return;
@@ -8712,18 +8759,20 @@ Check your Browserslist config to be sure that your targets are set up correctly
           targetShape.visible = false;
           targetRoot.add(targetShape);
 
-          // v0.9.0: 안내레일 — 진한 빨강 봉(0xe60023) + 얇은 흰 케이싱 (InstancedMesh 2겹 · 화면 기준 3~5px)
+          // v0.9.0s: 안내레일 — 슬림 빨강 도면선(0xe60023 원통 InstancedMesh 1겹 · 1.0px · 흰 케이싱 없음)
           const railSegs = collectGuideRailSegments(targetShape);
-          const railCase = makeGuideRailInstanced(railSegs, mats.guideRailCase, 0.05, 998, 'guide-rail-case');
-          const railRed = makeGuideRailInstanced(railSegs, mats.guideRailRed, 0.034, 999, 'guide-rail-red');
+          const railCase = GUIDE_RAIL_PX_CASE > 0 ? makeGuideRailInstanced(railSegs, mats.guideRailCase, 0.05, 998, 'guide-rail-case') : null;
+          const railRed = makeGuideRailInstanced(railSegs, mats.guideRailRed, 0.02, 999, 'guide-rail-red');
           if (railCase) targetShape.add(railCase);
           if (railRed) targetShape.add(railRed);
+          // v0.9.0s: 이 조각의 최소 경계 치수(minDim) — 가는 기둥·얇은 부재일수록 안내레일을 더 가늘게(지름 ≤ 12% × minDim)
+          const guideRailMinDim = Math.max(0.001, Math.min(Math.abs(size.x) || 1e9, Math.abs(size.y) || 1e9, Math.abs(size.z) || 1e9));
 
           // Merged outer bounding box intentionally removed so multi-part groups show each exact sub-part slot clearly
           const wire = new THREE.Group();
           wire.visible = false;
 
-          return { ...spec, blueprintMesh, targetShape, targetWire: wire, center, size, placed: false, guideRailRed: railRed, guideRailCase: railCase, guideRailSet: { redMesh: railRed, caseMesh: railCase, redRad: 0.034, caseRad: 0.05 } };
+          return { ...spec, blueprintMesh, targetShape, targetWire: wire, center, size, placed: false, guideRailRed: railRed, guideRailCase: railCase, guideRailMinDim: guideRailMinDim, guideRailSet: { redMesh: railRed, caseMesh: railCase, redRad: 0.02, caseRad: 0 } };
         });
 
         stopAttractMode();
@@ -9080,7 +9129,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
       // ============================================================
       // v0.7.0 OCCLUDED-ONLY X-RAY ON ACTIVE MOVING BLOCKS
-      // Pure solid PBR when visible in front; crisp cyan X-ray ONLY behind/inside placed meshes.
+      // Pure solid PBR when visible in front; crisp blue X-ray (#0066FF, v0.9.0s) ONLY behind/inside placed meshes.
       // ============================================================
       function disposeMovingXray(piece) {
         if (!piece || !piece.mesh) return;
@@ -11920,7 +11969,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
           camState.target.lerp(camState.goalTarget, Math.min(1, dt * 5.8));
         }
         updateCameraImmediate();
-        updateGuideRailThickness(); // v0.9.0: 안내레일 두께를 현재 카메라 거리 기준 화면 3~5px로 보정
+        updateGuideRailThickness(); // v0.9.0s: 안내레일 두께 보정(1.0px · 부재 최소 두께 12% 상한 · 시작 화면에서는 숨김)
         if (swing.ampPending && !camAutoFace.active && !isPaused) { swing.ampPending = false; refineSwingAmp(); } // v0.8.3 (#11②): 정착된 카메라로 진폭 보정
 
         // Enhanced vivid crimson-coral #ff1e38 pulse (higher visibility without trajectory lines)
@@ -12229,20 +12278,46 @@ Check your Browserslist config to be sure that your targets are set up correctly
           get speedCapNow() { if (!isGbSpeedUnlock()) return null; return { id: activeLandmark ? activeLandmark.id : null, stage: activeStageCfg.stage, ceil: getBlockSpeedCeil(), topAtRamp15: gbStageSpeedForRamp(1.5), startAtRamp068: gbStageSpeedForRamp(0.68), remapMax: SPEED_NEW_MAX, stageSpeedMul: getStageSpeedMul(activeLandmark, activeStageCfg), slotMul: getSlotDifficultyMul(activeLandmark) }; },
           get windowInfo() { const p = pieces.find((x) => x.id === swing.pieceId); const dw = p ? getDropWindows(p) : null; const gw = p ? getGoldWindows(p) : null; return { id: activeLandmark ? activeLandmark.id : null, season: activeLandmark ? activeLandmark.season : null, stage: activeStageCfg ? activeStageCfg.stage : 0, pieceId: p ? p.id : null, pieceSize: p ? [p.size.x, p.size.y, p.size.z] : null, pieceArea: p ? (p.size.x * p.size.z) : null, magnetScale: getSnapMagnetScale(p), normal: dw ? [dw.p, dw.g, dw.o] : null, gold: gw ? [gw.p, gw.g, gw.o] : null, activeGold: Boolean(swing.isHiddenGold) }; },
           get guideRail() {
-            const p = pieces.find((x) => x.id === swing.pieceId) || pieces.find((x) => x.targetShape && x.targetShape.visible);
+            const p = pieces.find((x) => x.id === swing.pieceId) || pieces.find((x) => x.targetShape && x.targetShape.visible) || (pieces && pieces[0]);
             if (!p || !p.guideRailRed) return null;
-            const h = (renderer && renderer.domElement && renderer.domElement.clientHeight) || window.innerHeight || 915;
+            const h = guideRailViewportPxH(); // v0.9.0s: 기기 픽셀(드로잉 버퍼) 기준 — WebGL 1px 선과 같은 단위
             const dist = camera.position.distanceTo(p.center);
             const tanHalf = Math.tan(THREE.MathUtils.degToRad(camera.fov) * 0.5);
-            const toPx = (r) => (2 * r) / (2 * dist * tanHalf) * h;
+            const toPx = (r, d) => (2 * r) / (2 * (d || dist) * tanHalf) * h;
             const red = p.guideRailRed, cs = p.guideRailCase;
+            const md = p.guideRailMinDim || 0;
+            const pxR = guideRailRadiusForPx(GUIDE_RAIL_PX_RED, p.center);
+            const capR = md > 0 ? md * GUIDE_RAIL_WIDTH_RATIO * 0.5 : null;
+            const floorR = guideRailRadiusForPx(GUIDE_RAIL_PX_MIN, p.center);
+            const cappedTarget = (capR !== null && capR < pxR) ? capR : pxR;
+            let gold = null;
+            const gs = p.mesh && p.mesh.userData ? p.mesh.userData._goldRailSet : null;
+            if (gs && gs.redMesh) {
+              const gc = new THREE.Vector3(p.center.x + p.mesh.position.x, p.center.y + p.mesh.position.y, p.center.z + p.mesh.position.z);
+              const gd = camera.position.distanceTo(gc);
+              gold = { attached: true, visible: gs.redMesh.visible === true, radius: gs.redMesh.userData._railRadius, pxDiameter: toPx(gs.redMesh.userData._railRadius, gd), renderOrder: gs.redMesh.renderOrder, depthTest: mats.goldRailRed.depthTest, color: '#e60023', caseMesh: gs.caseMesh ? true : false };
+            }
             return {
               pieceId: p.id, visible: Boolean(p.targetShape && p.targetShape.visible),
+              meshVisible: red.visible === true, gameStarted: Boolean(gameStarted),
               segments: red.count || 0, type: red.type, isInstancedMesh: red.isInstancedMesh === true, isLine: red.isLine === true,
-              red: { color: '#e60023', colorLinearHex: '#' + mats.guideRailRed.color.getHexString(), opacity: mats.guideRailRed.opacity, depthTest: mats.guideRailRed.depthTest, renderOrder: red.renderOrder, radius: red.userData._railRadius, pxDiameter: toPx(red.userData._railRadius), configuredPx: GUIDE_RAIL_PX_RED },
+              minDim: md, capRadius: capR, floorRadius: floorR, pxCap: capR !== null ? toPx(capR) : null, pxFloor: toPx(floorR), pxUnclamped: toPx(pxR),
+              capped: Boolean(capR !== null && capR < pxR), floored: Boolean(floorR > cappedTarget + 1e-9),
+              red: { color: '#e60023', colorLinearHex: '#' + mats.guideRailRed.color.getHexString(), opacity: mats.guideRailRed.opacity, depthTest: mats.guideRailRed.depthTest, renderOrder: red.renderOrder, radius: red.userData._railRadius, pxDiameter: toPx(red.userData._railRadius), configuredPx: GUIDE_RAIL_PX_RED, visible: red.visible === true },
               case: cs ? { color: '#ffffff', colorLinearHex: '#' + mats.guideRailCase.color.getHexString(), opacity: mats.guideRailCase.opacity, depthTest: mats.guideRailCase.depthTest, renderOrder: cs.renderOrder, radius: cs.userData._railRadius, pxDiameter: toPx(cs.userData._railRadius), configuredPx: GUIDE_RAIL_PX_CASE } : null,
-              dist: dist, fov: camera.fov, viewportH: h
+              caseDisabled: GUIDE_RAIL_PX_CASE <= 0,
+              gold: gold,
+              dist: dist, fov: camera.fov, viewportH: h, bufferH: (renderer && renderer.domElement) ? renderer.domElement.height : null,
+              pxMin: GUIDE_RAIL_PX_MIN, widthRatio: GUIDE_RAIL_WIDTH_RATIO, pxUnit: 'device-px'
             };
+          },
+          get outlineColors() {
+            return { movingEdgeSrgb: '#' + mats.movingXrayEdge.color.clone().convertLinearToSRGB().getHexString(), movingFillSrgb: '#' + mats.movingXrayFill.color.clone().convertLinearToSRGB().getHexString(), blueprintEdgeSrgb: '#' + mats.blueprintEdge.color.clone().convertLinearToSRGB().getHexString(), guideRailRedSrgb: '#' + mats.guideRailRed.color.clone().convertLinearToSRGB().getHexString(), goldRailRedSrgb: '#' + mats.goldRailRed.color.clone().convertLinearToSRGB().getHexString(),
+              movingEdgeLinear: '#' + mats.movingXrayEdge.color.getHexString(), movingEdgeOpacity: mats.movingXrayEdge.opacity, movingEdgeLine: mats.movingXrayEdge.isLineBasicMaterial === true, movingEdgeGreaterDepth: mats.movingXrayEdge.depthFunc === THREE.GreaterDepth, movingEdgeTarget: '#0066ff',
+              movingFillLinear: '#' + mats.movingXrayFill.color.getHexString(), movingFillOpacity: mats.movingXrayFill.opacity, movingFillTarget: '#0066ff',
+              blueprintEdgeLinear: '#' + mats.blueprintEdge.color.getHexString(), blueprintEdgeOpacity: mats.blueprintEdge.opacity, blueprintEdgeTarget: '#0066ff', blueprintEdgeToneMapped: mats.blueprintEdge.toneMapped !== false,
+              guideRailRedLinear: '#' + mats.guideRailRed.color.getHexString(), guideRailRedTarget: '#e60023', goldRailRedLinear: '#' + mats.goldRailRed.color.getHexString(),
+              movingEdgeLines: (function () { const p = pieces.find((x) => x.id === swing.pieceId); const g = p && p.mesh && p.mesh.userData ? p.mesh.userData._xrayGroup : null; let n = 0; if (g) g.traverse((ch) => { if (ch.isLineSegments) n++; }); return n; })() };
           },
           get piecePos() { const p = pieces.find((x) => x.id === swing.pieceId); return p ? [p.mesh.position.x, p.mesh.position.y, p.mesh.position.z] : null; },
           get goldPieceIds() { return Array.from(hiddenGoldPieceIds); },
